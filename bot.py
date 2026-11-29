@@ -10,14 +10,12 @@ from aiogram.filters import CommandStart, Command
 from aiogram.fsm.storage.memory import MemoryStorage
 
 # --- НАСТРОЙКИ ---
-# Вставьте ваш токен. В идеале использовать os.getenv("BOT_TOKEN")
 BOT_TOKEN = "9280623703:AAHloRXGpyKgfkQH0rWvhWyO_wqG6NClEmY" 
-OWNER_ID = 8107695425 # Новый ID владельца
+OWNER_ID = 8107695425
 
 DB_PATH = os.getenv("RAILWAY_VOLUME_MOUNT_PATH", "/tmp")
 DB_FILE = os.path.join(DB_PATH, "kydik_shop.db")
 
-# ВАША НОВАЯ КАРТИНКА
 PHOTO_URL = "https://i.ibb.co/pr3w3hzN/Screenshot-20261129-070535-com-android-chrome-Custom-Tab-Activity-edit-1528101569584312.jpg"
 
 bot = Bot(token=BOT_TOKEN)
@@ -44,11 +42,9 @@ def back_kb():
         [InlineKeyboardButton(text="← Назад", callback_data="back_main")]
     ])
 
-def buy_kb(chat_link, text_to_send):
-    # Ссылка на чат с автоматическим текстом
-    url = f"https://t.me/{chat_link}?text={text_to_send}"
+def buy_kb(chat_link):
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Купить", url=url)],
+        [InlineKeyboardButton(text="Перейти в чат", url=f"https://t.me/{chat_link}")],
         [InlineKeyboardButton(text="← Назад", callback_data="back_main")]
     ])
 
@@ -62,7 +58,6 @@ async def start(message: Message):
     text = "Приветствуем тебя в KYDIK SHOP. Выбери, что тебя интересует ниже..."
     await message.answer_photo(photo=PHOTO_URL, caption=text, reply_markup=main_menu_kb())
 
-    # Если это владелец, показываем ему клавиатуру с командой /setnew
     if uid == OWNER_ID:
         kb = ReplyKeyboardMarkup(
             keyboard=[[KeyboardButton(text="/setnew")]],
@@ -83,9 +78,12 @@ async def back_main(call: CallbackQuery):
 # --- СКРИПТ ОФФЕРА ---
 @router.callback_query(F.data == "script_offer")
 async def script_offer(call: CallbackQuery):
-    text = "Данная услуга стоит 249₽/200 звёзд."
-    auto_text = "✨ Привет, хочу купить скрип на создание оффера."
-    kb = buy_kb("operr00", auto_text)
+    text = (
+        "Данная услуга стоит 249₽/200 звёзд.\n\n"
+        "Скопируйте текст ниже и отправьте его в чат поддержки:\n\n"
+        "✨ Привет, хочу купить скрип на создание оффера."
+    )
+    kb = buy_kb("operr00")
     
     try:
         await call.message.edit_caption(caption=text, reply_markup=kb)
@@ -95,9 +93,12 @@ async def script_offer(call: CallbackQuery):
 # --- ФЕЙК ОФФЕРА ---
 @router.callback_query(F.data == "fake_offer")
 async def fake_offer(call: CallbackQuery):
-    text = "Данная услуга стоит 349₽/300 звёзд."
-    auto_text = "✨ Привет, хочу заказать фейк оффер на мой юз."
-    kb = buy_kb("operr00", auto_text)
+    text = (
+        "Данная услуга стоит 349₽/300 звёзд.\n\n"
+        "Скопируйте текст ниже и отправьте его в чат поддержки:\n\n"
+        "✨ Привет, хочу заказать фейк оффер на мой юз."
+    )
+    kb = buy_kb("operr00")
     
     try:
         await call.message.edit_caption(caption=text, reply_markup=kb)
