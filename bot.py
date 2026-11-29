@@ -32,7 +32,7 @@ conn.commit()
 # --- КЛАВИАТУРЫ ---
 def main_menu_kb():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Скрип создания оффера", callback_data="script_offer")],
+        [InlineKeyboardButton(text="Скрипт создания оффера", callback_data="script_offer")],
         [InlineKeyboardButton(text="Фейк оффера на юз", callback_data="fake_offer")],
         [InlineKeyboardButton(text="Поддержка", url="https://t.me/Marazyet")]
     ])
@@ -81,7 +81,7 @@ async def script_offer(call: CallbackQuery):
     text = (
         "Данная услуга стоит 249₽/200 звёзд.\n\n"
         "Скопируйте текст ниже и отправьте его в чат поддержки:\n\n"
-        "✨ Привет, хочу купить скрип на создание оффера."
+        "✨ Привет, хочу купить скрипт на создание оффера."
     )
     kb = buy_kb("operr00")
     
